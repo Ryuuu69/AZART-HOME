@@ -370,11 +370,14 @@ class APITester:
     
     def test_quote_management(self):
         """Test quote creation and retrieval"""
+        # Use dynamic email if available, otherwise use a default
+        email = getattr(self, 'professional_user_email', 'jean.architect@designstudio.fr')
+        
         quote_data = {
             "company_name": "Design Studio Premium",
             "first_name": "Jean",
             "last_name": "Architect",
-            "email": "jean.architect@designstudio.fr",
+            "email": email,
             "phone": "+33987654321",
             "message": "Nous souhaitons équiper notre nouveau showroom avec votre collection Carthage. Pouvez-vous nous faire un devis pour 5 lampes premium et 2 canapés luxe?",
             "products": ["product-id-1", "product-id-2"]
