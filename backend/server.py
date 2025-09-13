@@ -236,7 +236,7 @@ async def get_products(
     collection: Optional[str] = None,
     category: Optional[str] = None,
     professional_only: bool = False,
-    current_user: Optional[User] = Depends(get_current_user)
+    current_user: Optional[User] = None
 ):
     query = {}
     
