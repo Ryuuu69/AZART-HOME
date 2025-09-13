@@ -217,7 +217,7 @@ class APITester:
             response = self.session.get(f"{self.base_url}/me", headers=headers)
             if response.status_code == 200:
                 data = response.json()
-                if data.get("email") == "marie.dubois@email.com":
+                if data.get("email") == self.regular_user_email:
                     self.log_test("JWT Token Validation", True, "JWT token validation working correctly")
                     return True
                 else:
