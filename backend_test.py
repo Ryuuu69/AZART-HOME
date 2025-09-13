@@ -73,9 +73,13 @@ class APITester:
     
     def test_user_registration(self):
         """Test user registration for both regular and professional users"""
+        # Generate unique emails for this test run
+        import time
+        timestamp = str(int(time.time()))
+        
         # Test regular user registration
         regular_user_data = {
-            "email": "marie.dubois@email.com",
+            "email": f"marie.dubois.{timestamp}@email.com",
             "password": "SecurePass123!",
             "first_name": "Marie",
             "last_name": "Dubois",
@@ -89,6 +93,8 @@ class APITester:
                 data = response.json()
                 if data.get("access_token") and data.get("user"):
                     self.regular_user_token = data["access_token"]
+                    self.regular_user_email = regular_user_data["email"]
+                    self.regular_user_password = regular_user_data["password"]
                     user = data["user"]
                     if user["is_verified"] == True and user["is_professional"] == False:
                         self.log_test("Regular User Registration", True, "Regular user registered and auto-verified")
@@ -107,7 +113,7 @@ class APITester:
         
         # Test professional user registration
         professional_user_data = {
-            "email": "jean.architect@designstudio.fr",
+            "email": f"jean.architect.{timestamp}@designstudio.fr",
             "password": "ProPass456!",
             "first_name": "Jean",
             "last_name": "Architect",
@@ -123,6 +129,8 @@ class APITester:
                 data = response.json()
                 if data.get("access_token") and data.get("user"):
                     self.professional_user_token = data["access_token"]
+                    self.professional_user_email = professional_user_data["email"]
+                    self.professional_user_password = professional_user_data["password"]
                     user = data["user"]
                     if user["is_verified"] == False and user["is_professional"] == True:
                         self.log_test("Professional User Registration", True, "Professional user registered, awaiting verification")
