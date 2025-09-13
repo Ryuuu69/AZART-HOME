@@ -178,10 +178,14 @@ class APITester:
             self.log_test("Admin Login", False, f"Error: {str(e)}")
             return False
         
-        # Test regular user login
+        # Test regular user login (use the email from registration)
+        if not hasattr(self, 'regular_user_email'):
+            self.log_test("Regular User Login", False, "No regular user email available from registration")
+            return False
+            
         regular_login_data = {
-            "email": "marie.dubois@email.com",
-            "password": "SecurePass123!"
+            "email": self.regular_user_email,
+            "password": self.regular_user_password
         }
         
         try:
