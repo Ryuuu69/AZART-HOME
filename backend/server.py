@@ -192,20 +192,30 @@ async def register(user: UserRegister):
     # Hash password
     hashed_password = get_password_hash(user.password)
     
-    # Create user
+    # Create user data
     user_data = user.dict()
     user_data.pop("password")
     user_data["password_hash"] = hashed_password
-    user_obj = User(**user_data)
+    user_data["id"] = str(uuid.uuid4())
+    user_data["created_at"] = datetime.now(timezone.utc)
     
     # For professional accounts, require admin verification
     if user.is_professional:
-        user_obj.is_verified = False
+        user_data["is_verified"] = False
     else:
-        user_obj.is_verified = True
+        user_data["is_verified"] = True
     
-    user_dict = prepare_for_mongo(user_obj.dict())
+    # Add default admin status
+    user_data["is_admin"] = False
+    
+    # Store to database
+    user_dict = prepare_for_mongo(user_data.copy())
     await db.users.insert_one(user_dict)
+    
+    # Create user object for response (without password_hash)
+    response_user_data = user_data.copy()
+    response_user_data.pop("password_hash")
+    user_obj = User(**response_user_data)
     
     # Create token
     access_token = create_access_token(user_obj.id)
