@@ -231,12 +231,31 @@ async def get_me(current_user: User = Depends(get_current_user)):
     return current_user
 
 # Product Routes
+async def get_current_user_optional(credentials: Optional[HTTPAuthorizationCredentials] = Depends(HTTPBearer(auto_error=False))):
+    """Get current user if token is provided, otherwise return None"""
+    if not credentials:
+        return None
+    
+    try:
+        payload = jwt.decode(credentials.credentials, SECRET_KEY, algorithms=[ALGORITHM])
+        user_id = payload.get("sub")
+        if user_id is None:
+            return None
+        
+        user_data = await db.users.find_one({"id": user_id})
+        if user_data is None:
+            return None
+        
+        return User(**user_data)
+    except (jwt.ExpiredSignatureError, jwt.JWTError):
+        return None
+
 @api_router.get("/products", response_model=List[Product])
 async def get_products(
     collection: Optional[str] = None,
     category: Optional[str] = None,
     professional_only: bool = False,
-    current_user: Optional[User] = None
+    current_user: Optional[User] = Depends(get_current_user_optional)
 ):
     query = {}
     
