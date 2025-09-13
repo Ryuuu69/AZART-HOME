@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Boutique – AZART HOME</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="site-header">
+    <a href="index.html" class="logo">AZART HOME</a>
+    <nav>
+      <ul>
+        <li><a href="philosophie.html">Philosophie</a></li>
+        <li><a href="collections.html">Collections</a></li>
+        <li><a href="savoir-faire.html">Savoir-Faire</a></li>
+        <li><a href="boutique.html">Boutique</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <h1>Boutique</h1>
+      </div>
+    </section>
+
+    <section class="shopify-products">
+      <div class="container">
+        <div id="product-component-1"></div>
+        <p class="note">Intégration Shopify : remplacez les identifiants par ceux de votre boutique.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © AZART HOME 2024
+  </footer>
+
+  <script type="text/javascript">
+  (function() {
+    var scriptURL = 'https://sdks.shopifycdn.com/buy-button/latest/buy-button-storefront.min.js';
+    if (window.ShopifyBuy) {
+      if (window.ShopifyBuy.UI) {
+        ShopifyBuyInit();
+      } else {
+        loadScript();
+      }
+    } else {
+      loadScript();
+    }
+    function loadScript() {
+      var script = document.createElement('script');
+      script.async = true;
+      script.src = scriptURL;
+      document.head.appendChild(script);
+      script.onload = ShopifyBuyInit;
+    }
+    function ShopifyBuyInit() {
+      var client = ShopifyBuy.buildClient({
+        domain: 'YOUR_SHOPIFY_DOMAIN',
+        storefrontAccessToken: 'YOUR_ACCESS_TOKEN'
+      });
+      ShopifyBuy.UI.onReady(client).then(function(ui) {
+        ui.createComponent('product', {
+          id: 'YOUR_PRODUCT_ID',
+          node: document.getElementById('product-component-1'),
+          moneyFormat: '%7B%7Bamount_with_comma_separator%7D%7D\u00a0€'
+        });
+      });
+    }
+  })();
+  </script>
+</body>
+</html>
