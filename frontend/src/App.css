@@ -2,26 +2,75 @@
 @import 'tailwindcss/components';
 @import 'tailwindcss/utilities';
 
-/* Custom styles for MAISON ZEPHIRA */
-.App {
-  @apply min-h-screen bg-white;
+/* MAISON SIDERA Custom Color Palette */
+:root {
+  --calcaire: #EDEAE6;
+  --nacre: #F5F2EC;
+  --sable: #D7C9B6;
+  --basalte: #2B2B2B;
+  --indigo-profond: #1E2A44;
+  --cuivre-pale: #C6A989;
 }
 
-/* Custom scrollbar */
+/* Register custom Tailwind colors */
+@layer base {
+  .bg-calcaire { background-color: var(--calcaire); }
+  .bg-nacre { background-color: var(--nacre); }
+  .bg-sable { background-color: var(--sable); }
+  .bg-basalte { background-color: var(--basalte); }
+  .bg-indigo-profond { background-color: var(--indigo-profond); }
+  .bg-cuivre-pale { background-color: var(--cuivre-pale); }
+  
+  .text-calcaire { color: var(--calcaire); }
+  .text-nacre { color: var(--nacre); }
+  .text-sable { color: var(--sable); }
+  .text-basalte { color: var(--basalte); }
+  .text-indigo-profond { color: var(--indigo-profond); }
+  .text-cuivre-pale { color: var(--cuivre-pale); }
+  
+  .border-calcaire { border-color: var(--calcaire); }
+  .border-nacre { border-color: var(--nacre); }
+  .border-sable { border-color: var(--sable); }
+  .border-basalte { border-color: var(--basalte); }
+  .border-indigo-profond { border-color: var(--indigo-profond); }
+  .border-cuivre-pale { border-color: var(--cuivre-pale); }
+  
+  .ring-calcaire { --tw-ring-color: var(--calcaire); }
+  .ring-nacre { --tw-ring-color: var(--nacre); }
+  .ring-sable { --tw-ring-color: var(--sable); }
+  .ring-basalte { --tw-ring-color: var(--basalte); }
+  .ring-indigo-profond { --tw-ring-color: var(--indigo-profond); }
+  .ring-cuivre-pale { --tw-ring-color: var(--cuivre-pale); }
+}
+
+/* Custom styles for MAISON SIDERA */
+.App {
+  @apply min-h-screen;
+  background-color: var(--calcaire);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* Elegant serif font for titles */
+.font-serif {
+  font-family: 'Playfair Display', Georgia, serif;
+}
+
+/* Custom scrollbar with brand colors */
 ::-webkit-scrollbar {
   width: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  @apply bg-gray-100;
+  background-color: var(--nacre);
 }
 
 ::-webkit-scrollbar-thumb {
-  @apply bg-amber-400 rounded-full;
+  background-color: var(--cuivre-pale);
+  border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  @apply bg-amber-500;
+  background-color: var(--indigo-profond);
 }
 
 /* Smooth scrolling */
@@ -29,38 +78,59 @@ html {
   scroll-behavior: smooth;
 }
 
-/* Custom hover effects */
+/* Enhanced shadow for premium feel */
+.shadow-elegant {
+  box-shadow: 
+    0 4px 6px -1px rgba(43, 43, 43, 0.1),
+    0 2px 4px -1px rgba(43, 43, 43, 0.06),
+    0 0 0 1px rgba(215, 201, 182, 0.1);
+}
+
+.shadow-elegant:hover {
+  box-shadow: 
+    0 20px 25px -5px rgba(43, 43, 43, 0.1),
+    0 10px 10px -5px rgba(43, 43, 43, 0.04),
+    0 0 0 1px rgba(215, 201, 182, 0.2);
+}
+
+/* Custom hover effects for elegant interactions */
 .hover-lift {
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .hover-lift:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  transform: translateY(-2px);
 }
 
-/* Custom button animations */
+/* Premium button styles */
 .btn-primary {
-  @apply bg-amber-600 text-white px-6 py-3 rounded-md font-medium transition-all duration-300;
+  background-color: var(--cuivre-pale);
+  color: var(--basalte);
+  @apply px-6 py-3 rounded-md font-medium transition-all duration-300;
 }
 
 .btn-primary:hover {
-  @apply bg-amber-700 transform scale-105;
+  background-color: color-mix(in srgb, var(--cuivre-pale) 90%, var(--basalte) 10%);
+  transform: translateY(-1px);
 }
 
 .btn-secondary {
-  @apply border-2 border-amber-600 text-amber-600 px-6 py-3 rounded-md font-medium transition-all duration-300;
+  border: 2px solid var(--indigo-profond);
+  color: var(--indigo-profond);
+  @apply px-6 py-3 rounded-md font-medium transition-all duration-300;
 }
 
 .btn-secondary:hover {
-  @apply bg-amber-600 text-white transform scale-105;
+  background-color: var(--indigo-profond);
+  color: var(--calcaire);
+  transform: translateY(-1px);
 }
 
-/* Loading animations */
-@keyframes fadeIn {
+/* Loading animations with brand colors */
+@keyframes fadeInUp {
   from {
     opacity: 0;
-    transform: translateY(20px);
+    transform: translateY(30px);
   }
   to {
     opacity: 1;
@@ -68,173 +138,160 @@ html {
   }
 }
 
-.fade-in {
-  animation: fadeIn 0.6s ease-out;
+.fade-in-up {
+  animation: fadeInUp 0.8s ease-out;
 }
 
-/* Hero section parallax effect */
-.hero-parallax {
-  background-attachment: fixed;
-  background-position: center;
-  background-repeat: no-repeat;
-  background-size: cover;
+/* Elegant card styles */
+.card-sidera {
+  background-color: var(--sable);
+  @apply rounded-lg overflow-hidden transition-all duration-300;
+  border: 1px solid color-mix(in srgb, var(--sable) 80%, var(--basalte) 20%);
 }
 
-/* Custom card styles */
-.card-elegant {
-  @apply bg-white rounded-lg shadow-lg overflow-hidden transition-all duration-300;
+.card-sidera:hover {
+  transform: translateY(-4px);
+  box-shadow: 
+    0 25px 50px -12px rgba(43, 43, 43, 0.15),
+    0 0 0 1px rgba(198, 169, 137, 0.2);
 }
 
-.card-elegant:hover {
-  @apply shadow-2xl transform -translate-y-1;
-}
-
-/* Professional badge */
+/* Professional badge with brand colors */
 .pro-badge {
-  @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800;
+  background-color: color-mix(in srgb, var(--indigo-profond) 20%, transparent);
+  color: var(--indigo-profond);
+  @apply inline-flex items-center px-3 py-1 rounded-full text-xs font-medium;
+  border: 1px solid color-mix(in srgb, var(--indigo-profond) 30%, transparent);
 }
 
-/* Success animations */
-@keyframes checkmark {
-  0% {
-    transform: scale(0);
-  }
-  50% {
-    transform: scale(1.2);
-  }
-  100% {
-    transform: scale(1);
-  }
+/* Mediterranean gradient backgrounds */
+.gradient-mediterranean {
+  background: linear-gradient(135deg, var(--indigo-profond) 0%, var(--basalte) 100%);
 }
 
-.checkmark {
-  animation: checkmark 0.5s ease-out;
+.gradient-warm {
+  background: linear-gradient(135deg, var(--cuivre-pale) 0%, color-mix(in srgb, var(--cuivre-pale) 80%, var(--basalte) 20%) 100%);
 }
 
-/* Form validation styles */
-.form-error {
-  @apply border-red-300 bg-red-50;
+.gradient-soft {
+  background: linear-gradient(135deg, var(--nacre) 0%, var(--calcaire) 100%);
 }
 
-.form-error:focus {
-  @apply ring-red-500 border-red-300;
+/* Form enhancements with brand colors */
+.form-sidera {
+  background-color: var(--nacre);
+  @apply rounded-lg p-8;
+  border: 1px solid color-mix(in srgb, var(--sable) 50%, transparent);
 }
 
-.form-success {
-  @apply border-green-300 bg-green-50;
+.form-sidera input,
+.form-sidera textarea,
+.form-sidera select {
+  background-color: var(--calcaire);
+  color: var(--basalte);
+  border: 1px solid var(--sable);
+  @apply w-full px-4 py-3 rounded-md transition-all duration-200;
 }
 
-.form-success:focus {
-  @apply ring-green-500 border-green-300;
+.form-sidera input:focus,
+.form-sidera textarea:focus,
+.form-sidera select:focus {
+  outline: none;
+  border-color: var(--cuivre-pale);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--cuivre-pale) 20%, transparent);
 }
 
-/* Mediterranean color palette */
-:root {
-  --mediterranean-blue: #1e40af;
-  --carthage-gold: #d97706;
-  --sidi-white: #f8fafc;
-  --olive-green: #059669;
-  --sunset-orange: #ea580c;
-}
-
-/* Collection specific styles */
-.collection-carthage {
-  background: linear-gradient(135deg, var(--carthage-gold), #fbbf24);
-}
-
-.collection-sidi {
-  background: linear-gradient(135deg, var(--mediterranean-blue), #3b82f6);
+.form-sidera label {
+  color: var(--basalte);
+  @apply block text-sm font-medium mb-2;
 }
 
 /* Typography enhancements */
-.heading-elegant {
-  @apply font-bold text-gray-900 tracking-tight;
-  font-family: 'Georgia', serif;
-}
-
 .text-elegant {
-  @apply text-gray-600 leading-relaxed;
-  font-family: 'Helvetica Neue', sans-serif;
+  color: color-mix(in srgb, var(--basalte) 80%, transparent);
+  line-height: 1.7;
+  font-weight: 400;
 }
 
-/* Responsive image containers */
-.img-container {
+.heading-sidera {
+  color: var(--basalte);
+  font-family: 'Playfair Display', Georgia, serif;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+/* Navigation enhancements */
+.nav-link {
+  color: var(--basalte);
+  @apply font-medium transition-colors duration-200;
+}
+
+.nav-link:hover {
+  color: var(--indigo-profond);
+}
+
+.nav-link.active {
+  color: var(--cuivre-pale);
+}
+
+/* Image containers with elegant borders */
+.img-container-sidera {
   @apply relative overflow-hidden rounded-lg;
+  border: 1px solid color-mix(in srgb, var(--sable) 50%, transparent);
 }
 
-.img-container img {
+.img-container-sidera img {
   @apply w-full h-full object-cover transition-transform duration-500;
 }
 
-.img-container:hover img {
-  @apply scale-110;
+.img-container-sidera:hover img {
+  transform: scale(1.05);
 }
 
-/* Custom dropdown styles */
-.dropdown-elegant {
-  @apply bg-white border border-gray-300 rounded-md shadow-lg;
+/* Professional catalog specific styling */
+.catalog-pro {
+  border-left: 4px solid var(--indigo-profond);
+  background-color: var(--sable);
 }
 
-.dropdown-elegant option {
-  @apply py-2 px-4 hover:bg-amber-50;
+.catalog-pro:hover {
+  box-shadow: 0 20px 25px -5px color-mix(in srgb, var(--indigo-profond) 20%, transparent);
 }
 
-/* Mobile menu animations */
-@keyframes slideDown {
-  from {
-    opacity: 0;
-    transform: translateY(-10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+/* Success and error states */
+.alert-success {
+  background-color: color-mix(in srgb, var(--cuivre-pale) 20%, var(--nacre));
+  border: 1px solid color-mix(in srgb, var(--cuivre-pale) 30%, transparent);
+  color: var(--indigo-profond);
+  @apply p-4 rounded-md;
 }
 
-.mobile-menu {
-  animation: slideDown 0.3s ease-out;
+.alert-error {
+  background-color: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #991b1b;
+  @apply p-4 rounded-md;
 }
 
-/* Price display */
-.price-display {
-  @apply text-2xl font-bold text-gray-900;
-  font-family: 'Georgia', serif;
+/* Loading spinner with brand colors */
+.loading-sidera {
+  @apply animate-spin rounded-full h-8 w-8;
+  border: 2px solid color-mix(in srgb, var(--cuivre-pale) 30%, transparent);
+  border-top: 2px solid var(--cuivre-pale);
 }
 
-/* Quote form enhancements */
-.quote-form {
-  @apply bg-white rounded-lg shadow-xl p-8 border border-gray-100;
-}
-
-.quote-form input,
-.quote-form textarea,
-.quote-form select {
-  @apply w-full px-4 py-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-amber-500 focus:border-transparent transition-all duration-200;
-}
-
-.quote-form label {
-  @apply block text-sm font-medium text-gray-700 mb-2;
-}
-
-/* Professional verification badge */
-.verification-pending {
-  @apply inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-yellow-100 text-yellow-800;
-}
-
-.verification-approved {
-  @apply inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-green-100 text-green-800;
-}
-
-/* Footer styles */
+/* Footer enhancements */
 footer {
-  @apply bg-gray-900 text-white;
+  background-color: var(--basalte);
+  color: var(--calcaire);
 }
 
 footer a:hover {
-  @apply text-amber-400 transition-colors duration-200;
+  color: var(--cuivre-pale);
+  @apply transition-colors duration-200;
 }
 
-/* Line clamp utility for product descriptions */
+/* Line clamp utility for consistent text truncation */
 .line-clamp-2 {
   display: -webkit-box;
   -webkit-line-clamp: 2;
@@ -249,51 +306,6 @@ footer a:hover {
   overflow: hidden;
 }
 
-/* Custom focus styles for accessibility */
-*:focus {
-  @apply outline-none ring-2 ring-amber-500 ring-opacity-50;
-}
-
-button:focus,
-input:focus,
-textarea:focus,
-select:focus {
-  @apply ring-2 ring-amber-500 ring-opacity-50;
-}
-
-/* Loading spinner for better UX */
-.loading-spinner {
-  @apply animate-spin rounded-full h-8 w-8 border-b-2 border-amber-600;
-}
-
-/* Success checkmark animation */
-.success-checkmark {
-  @apply text-green-500 text-6xl;
-  animation: checkmark 0.8s ease-out;
-}
-
-/* Professional catalog specific styles */
-.pro-catalog {
-  @apply border-l-4 border-blue-600;
-}
-
-.pro-catalog .card-elegant {
-  @apply hover:shadow-blue-200;
-}
-
-/* Mediterranean inspired gradients */
-.gradient-carthage {
-  background: linear-gradient(135deg, #d97706 0%, #fbbf24 50%, #f59e0b 100%);
-}
-
-.gradient-sidi {
-  background: linear-gradient(135deg, #1e40af 0%, #3b82f6 50%, #60a5fa 100%);
-}
-
-.gradient-sunset {
-  background: linear-gradient(135deg, #ea580c 0%, #fb923c 50%, #fed7aa 100%);
-}
-
 /* Enhanced mobile responsiveness */
 @media (max-width: 768px) {
   .hero-section h1 {
@@ -304,34 +316,23 @@ select:focus {
     @apply text-lg;
   }
   
-  .card-elegant {
-    @apply mx-2;
-  }
-  
-  .quote-form {
+  .form-sidera {
     @apply p-6;
   }
-}
-
-/* Print styles */
-@media print {
-  .no-print {
-    display: none !important;
-  }
   
-  .print-only {
-    display: block !important;
+  .card-sidera {
+    margin: 0 8px;
   }
 }
 
 /* High contrast mode support */
 @media (prefers-contrast: high) {
-  .card-elegant {
-    @apply border-2 border-gray-900;
+  .card-sidera {
+    border: 2px solid var(--basalte);
   }
   
   .btn-primary {
-    @apply border-2 border-gray-900;
+    border: 2px solid var(--basalte);
   }
 }
 
@@ -344,11 +345,86 @@ select:focus {
   }
 }
 
-/* Custom selection color */
+/* Custom selection colors */
 ::selection {
-  @apply bg-amber-200 text-gray-900;
+  background-color: color-mix(in srgb, var(--cuivre-pale) 30%, transparent);
+  color: var(--basalte);
 }
 
 ::-moz-selection {
-  @apply bg-amber-200 text-gray-900;
+  background-color: color-mix(in srgb, var(--cuivre-pale) 30%, transparent);
+  color: var(--basalte);
+}
+
+/* Premium price display */
+.price-display {
+  color: var(--basalte);
+  font-family: 'Playfair Display', Georgia, serif;
+  @apply text-2xl font-bold;
+}
+
+/* Collection-specific styling */
+.collection-carthage {
+  background: linear-gradient(135deg, var(--cuivre-pale) 0%, color-mix(in srgb, var(--cuivre-pale) 70%, var(--sable) 30%) 100%);
+}
+
+.collection-sidi {
+  background: linear-gradient(135deg, var(--indigo-profond) 0%, color-mix(in srgb, var(--indigo-profond) 70%, var(--sable) 30%) 100%);
+}
+
+/* Elegant focus states */
+*:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--cuivre-pale) 20%, transparent);
+}
+
+button:focus,
+input:focus,
+textarea:focus,
+select:focus {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--cuivre-pale) 20%, transparent);
+}
+
+/* Print styles */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  
+  .print-only {
+    display: block !important;
+  }
+  
+  * {
+    background: white !important;
+    color: black !important;
+  }
+}
+
+/* Accessibility improvements */
+@media (prefers-reduced-motion: no-preference) {
+  .animate-on-scroll {
+    animation: fadeInUp 0.8s ease-out;
+  }
+}
+
+/* Brand-specific animations */
+@keyframes shimmer {
+  0% {
+    background-position: -200px 0;
+  }
+  100% {
+    background-position: calc(200px + 100%) 0;
+  }
+}
+
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in srgb, var(--cuivre-pale) 20%, transparent),
+    transparent
+  );
+  background-size: 200px 100%;
+  animation: shimmer 2s infinite;
 }

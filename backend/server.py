@@ -37,7 +37,7 @@ pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
 security = HTTPBearer()
 
 # JWT settings
-SECRET_KEY = "maison-zephira-secret-key-2025"
+SECRET_KEY = "maison-sidera-secret-key-2025"
 ALGORITHM = "HS256"
 
 # Define Models
@@ -159,6 +159,25 @@ async def get_current_user(credentials: HTTPAuthorizationCredentials = Depends(s
     except jwt.JWTError:
         raise HTTPException(status_code=401, detail="Invalid token")
 
+async def get_current_user_optional(credentials: Optional[HTTPAuthorizationCredentials] = Depends(HTTPBearer(auto_error=False))):
+    """Get current user if token is provided, otherwise return None"""
+    if not credentials:
+        return None
+    
+    try:
+        payload = jwt.decode(credentials.credentials, SECRET_KEY, algorithms=[ALGORITHM])
+        user_id = payload.get("sub")
+        if user_id is None:
+            return None
+        
+        user_data = await db.users.find_one({"id": user_id})
+        if user_data is None:
+            return None
+        
+        return User(**user_data)
+    except (jwt.ExpiredSignatureError, jwt.JWTError):
+        return None
+
 def prepare_for_mongo(data):
     if isinstance(data, dict):
         for key, value in data.items():
@@ -179,7 +198,7 @@ def parse_from_mongo(item):
 # Routes
 @api_router.get("/")
 async def root():
-    return {"message": "Bienvenue chez MAISON ZEPHIRA - Décoration Intérieure Premium"}
+    return {"message": "Bienvenue chez MAISON SIDERA - Décoration Intérieure Premium"}
 
 # Authentication Routes
 @api_router.post("/register", response_model=Token)
@@ -241,25 +260,6 @@ async def get_me(current_user: User = Depends(get_current_user)):
     return current_user
 
 # Product Routes
-async def get_current_user_optional(credentials: Optional[HTTPAuthorizationCredentials] = Depends(HTTPBearer(auto_error=False))):
-    """Get current user if token is provided, otherwise return None"""
-    if not credentials:
-        return None
-    
-    try:
-        payload = jwt.decode(credentials.credentials, SECRET_KEY, algorithms=[ALGORITHM])
-        user_id = payload.get("sub")
-        if user_id is None:
-            return None
-        
-        user_data = await db.users.find_one({"id": user_id})
-        if user_data is None:
-            return None
-        
-        return User(**user_data)
-    except (jwt.ExpiredSignatureError, jwt.JWTError):
-        return None
-
 @api_router.get("/products", response_model=List[Product])
 async def get_products(
     collection: Optional[str] = None,
@@ -356,11 +356,11 @@ async def init_sample_data():
     if existing_products > 0:
         return {"message": "Les données existent déjà"}
     
-    # Sample products
+    # Sample products for MAISON SIDERA
     sample_products = [
         {
             "name": "Lampe Carthage Premium",
-            "description": "Lampe d'ambiance inspirée de l'architecture carthaginoise, finition dorée",
+            "description": "Lampe d'ambiance inspirée de l'architecture carthaginoise, finition cuivre pâle",
             "price": 450.0,
             "category": "Éclairage",
             "collection": "Carthage",
@@ -370,7 +370,7 @@ async def init_sample_data():
         },
         {
             "name": "Vase Sidi Bou Said",
-            "description": "Vase artisanal aux couleurs bleues et blanches de Sidi Bou Said",
+            "description": "Vase artisanal aux couleurs harmonieuses de Sidi Bou Said, tons nacre et calcaire",
             "price": 280.0,
             "category": "Décoration",
             "collection": "Sidi Bou Said",
@@ -380,7 +380,7 @@ async def init_sample_data():
         },
         {
             "name": "Canapé Carthage Luxe Pro",
-            "description": "Canapé professionnel, velours premium, livraison et installation incluses",
+            "description": "Canapé professionnel, revêtement sable premium, livraison et installation incluses",
             "price": 2800.0,
             "category": "Mobilier",
             "collection": "Carthage",
@@ -397,9 +397,9 @@ async def init_sample_data():
     
     # Create admin user
     admin_user = User(
-        email="admin@maisonzephira.com",
+        email="admin@maisonsidera.com",
         first_name="Admin",
-        last_name="Zephira",
+        last_name="Sidera",
         is_admin=True,
         is_verified=True
     )
@@ -407,7 +407,7 @@ async def init_sample_data():
     admin_dict["password_hash"] = get_password_hash("admin123")
     await db.users.insert_one(admin_dict)
     
-    return {"message": "Données d'exemple créées avec succès"}
+    return {"message": "Données d'exemple MAISON SIDERA créées avec succès"}
 
 # Include the router in the main app
 app.include_router(api_router)
